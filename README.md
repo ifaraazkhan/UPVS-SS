@@ -71,13 +71,51 @@ Any logged-in user can do everything (single role, per the spec).
   constituency + district; selecting a department auto-fills the department code.
 - **Edit Petition form** — same fields, pre-populated; shows the read-only
   meeting-date (I–X) history above the editable fields.
+- **कार्यसूची / Agenda view** — pick a department + meeting date (+ status) and
+  it renders the committee meeting agenda in the exact format of the official
+  printed कार्यसूची (centred headers → department → "बैठक की कार्यसूची दिनांक …",
+  then the bordered क्र0सं0 / याचिका / कम्प्यू0सं0 / विवरण / सदस्य / अन्य विवरण
+  table). The "अन्य विवरण" note is auto-built from each petition's last meeting
+  date. Prints as **US-Letter portrait** matching the source document.
 
 ### Non-functional
 - **Unicode Devanagari** throughout (UTF-8), with Devanagari-first font stack.
 - Dates stored as ISO (`YYYY-MM-DD`), displayed as `DD-MM-YYYY`.
-- ~18 seed petition records (mixed years 2014–2022, departments, statuses) plus
-  master lists (18 districts, 16 departments, 18 members) and 3 demo users.
+- **164 real petition records** imported from the official Yachika Master Excel
+  (see below), spanning 2012–2026, with derived master lists (23 departments,
+  57 districts, 103 members) and 3 demo users.
 - Readable error/validation messages in the UI.
+
+---
+
+## Real data import (Kruti Dev → Unicode)
+
+The seed data in `src/data/imported.js` is **generated from the real register**
+(`~/Downloads/Yachika Master file feb 2026.xlsx`, sheet `DP WISE LIST feb 26`).
+That workbook stores Hindi in the **legacy Kruti Dev 010 font** (non-Unicode),
+so a converter was written to migrate it:
+
+- `scripts/krutidev.mjs` — a Kruti Dev 010 → Unicode Devanagari converter
+  (glyph map + short-`i` matra and reph re-ordering). Run `node scripts/krutidev.mjs`
+  to execute its self-test (validated against 18 known decodings). Coverage on
+  real subjects is ~98% clean.
+- `scripts/import.mjs` — parses the Excel **programmatically** (no data ever
+  loaded by hand), converts the Hindi text fields, parses/normalises dates and
+  statuses, takes a **stratified sample of up to 12 petitions per year**, and
+  writes `src/data/imported.js`.
+
+To regenerate (requires the Excel at the path above and the `xlsx` dev dep):
+
+```bash
+npm install
+node scripts/import.mjs
+```
+
+> Only text fields are converted; numeric/date cells are parsed directly. Cells
+> that are already Unicode in the source are passed through untouched. The full
+> register has ~13,500 rows — the app imports a representative sample because a
+> browser/localStorage demo isn't meant to hold the entire dataset (that's a job
+> for the Node backend in the original spec).
 
 ---
 

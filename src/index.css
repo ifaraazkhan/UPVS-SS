@@ -264,6 +264,54 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   }
 }
 
+/* ---- Agenda (कार्यसूची) view ---- */
+.agenda-controls {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem; box-shadow: var(--shadow); margin-bottom: 1.2rem;
+}
+.agenda-controls .field { margin-bottom: 0; min-width: 200px; }
+.agenda-controls-actions { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+
+.agenda-doc {
+  background: #fff; color: #000; max-width: 850px; margin: 0 auto;
+  padding: 28px 34px; border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+}
+.agenda-head { text-align: center; margin-bottom: 12px; }
+.ah1 { font-size: 16px; font-weight: 700; }
+.ah2 { font-size: 15px; font-weight: 700; margin-top: 4px; }
+.ah3 { font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+.agenda-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.agenda-table th, .agenda-table td {
+  border: 1px solid #000; padding: 4px 6px; font-size: 12px; vertical-align: top;
+  word-wrap: break-word; overflow-wrap: anywhere;
+}
+.agenda-table thead th { text-align: center; font-weight: 700; }
+.ag-center { text-align: center; }
+.ag-subject { text-align: left; line-height: 1.5; }
+.ag-member, .ag-other { text-align: left; }
+.ag-empty { text-align: center; padding: 1rem; }
+.ag-fileno { text-align: center; vertical-align: middle; padding: 2px; }
+.ag-fileno span {
+  display: inline-block; transform: rotate(-90deg); white-space: nowrap;
+  font-size: 11px; letter-spacing: 1px;
+}
+
+/* Named page keeps the agenda on Letter portrait without clobbering the
+   register report's A4-landscape @page rule. */
+@page agendaPortrait { size: letter portrait; margin: 0.6in; }
+@media print {
+  .agenda-controls { display: none !important; }
+  .agenda-doc {
+    page: agendaPortrait;
+    border: none !important; box-shadow: none !important;
+    max-width: none !important; padding: 0 !important; margin: 0 !important;
+  }
+  .agenda-table thead { display: table-header-group; }
+  .agenda-table tr { page-break-inside: avoid; }
+}
+
 /* ---- Responsive (laptop-first; basic shrink) ---- */
 @media (max-width: 1100px) {
   .filters-grid { grid-template-columns: repeat(2, 1fr); }

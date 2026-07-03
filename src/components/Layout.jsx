@@ -24,6 +24,9 @@ export default function Layout({ children }) {
           <NavLink to="/petitions/new" className={({ isActive }) => isActive ? 'active' : ''}>
             नई याचिका
           </NavLink>
+          <NavLink to="/agenda" className={({ isActive }) => isActive ? 'active' : ''}>
+            कार्यसूची
+          </NavLink>
         </nav>
         <div className="user-box">
           <span className="user-name" title={user?.username}>{user?.displayName}</span>

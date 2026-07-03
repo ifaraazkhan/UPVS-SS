@@ -6,15 +6,16 @@
 // later, only this module needs to be swapped for fetch() calls — the pages
 // already consume it as if it were async-ish synchronous data access.
 
+// Real petition data imported from the Yachika Master Excel (Kruti Dev -> Unicode).
 import {
   petitions as seedPetitions,
   members,
   districts,
-  departments,
-  subCommittees
-} from '../data/seed.js'
+  departments
+} from '../data/imported.js'
+import { subCommittees } from '../data/seed.js'
 
-const KEY = 'yachika.petitions.v1'
+const KEY = 'yachika.petitions.v2'
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 // ---- low-level persistence -------------------------------------------------
